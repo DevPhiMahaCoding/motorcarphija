@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
+@theme {
+  --color-accent: #bcff00;
+  --font-sans: var(--font-kanit), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #000000;
+  --foreground: #ffffff;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-kanit), sans-serif;
+}
+
+/* Fallback classes if Tailwind fails to pick up the theme */
+.text-accent { color: #bcff00; }
+.bg-black { background-color: #000000; }
+.text-white { color: #ffffff; }
+
+.text-giant {
+  font-size: 15vw;
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.grid-lines {
+  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 25% 100%;
 }
